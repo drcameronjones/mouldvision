@@ -6,7 +6,7 @@
  */
 
 // ---------- Versions and build ----------
-const SOFTWARE_VERSION = 'v0.10.1';
+const SOFTWARE_VERSION = 'v0.10.2';
 const PRODUCT_NAME = 'Visual Contrast Sensitivity';   // the product name shown to people (v0.10.0); internal identifiers (MV, storage keys) are unchanged so saved results carry over
 const RECORD_SCHEMA = 1;
 const SCORING_VERSION = 'score-v1-maxcorrect';
