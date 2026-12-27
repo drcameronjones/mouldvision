@@ -39,7 +39,7 @@ test('W03 phone edition and pages load nothing from third-party origins; vendore
   const root = path.join(__dirname, '..');
   for (const f of ['src/mobile/index.html', 'src/site/home.html', 'src/site/guide.html', 'src/site/faq.html', 'src/site/evidence.html', 'src/site/terms.html', 'src/site/privacy.html']) {
     const html = fs.readFileSync(path.join(root, f), 'utf8');
-    for (const m of html.matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:[^"]+)"/g)) assert.fail(f + ' loads ' + m[1]);
+    for (const m of html.matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:[^"]+)"[^>]*>/g)) if (!/rel="canonical"/.test(m[0])) assert.fail(f + ' loads ' + m[1]);   // a canonical link names the page's address; it loads nothing
   }
   const dist = fs.readFileSync(path.join(root, 'src/mobile/distance.js'), 'utf8');
   assert.ok(!/https?:\/\//.test(dist.split('// ---------- Browser sensor')[1].split('class DistanceSensor')[0]), 'model and wasm URLs are same-origin');
@@ -98,4 +98,18 @@ test('W07 renamed to Visual Contrast Sensitivity: the old product name appears n
   const strings = [...app.matchAll(/(['`])((?:\\.|(?!\1).)*?)\1/g)].map(m => m[2]).filter(s => /MouldVision/.test(s));
   assert.deepEqual(strings, [], 'report or file-name strings still use the old name');
   assert.match(fs.readFileSync(path.join(root, 'src/site/home.html'), 'utf8'), /not a mould test/);
+});
+
+test('W08 sharing and search: every page has a canonical link and link-preview tags pointing at the share image; robots.txt and sitemap.xml list the public pages', () => {
+  const root = path.join(__dirname, '..');
+  for (const f of ['src/site/home.html', 'src/site/guide.html', 'src/site/faq.html', 'src/site/evidence.html', 'src/site/terms.html', 'src/site/privacy.html', 'src/mobile/index.html']) {
+    const h = fs.readFileSync(path.join(root, f), 'utf8');
+    for (const re of [/<link rel="canonical" href="https:\/\/visualcontrastsensitivity\.com\//, /property="og:title"/, /property="og:description" content="[^"]{20,}"/, /property="og:image" content="https:\/\/visualcontrastsensitivity\.com\/img\/share-card\.png"/, /name="twitter:card" content="summary_large_image"/, /name="description" content="[^"]{20,}"/])
+      assert.match(h, re, f);
+    assert.ok(!/MouldVision/i.test((h.match(/<meta[^>]*>/g) || []).join(' ')), f + ' meta tags use the old name');
+  }
+  assert.ok(fs.existsSync(path.join(root, 'src/site/img/share-card.png')));
+  const sm = fs.readFileSync(path.join(root, 'src/site/sitemap.xml'), 'utf8');
+  for (const u of ['', 'test/', 'guide.html', 'evidence.html', 'faq.html']) assert.ok(sm.includes(`<loc>https://visualcontrastsensitivity.com/${u}</loc>`), u);
+  assert.match(fs.readFileSync(path.join(root, 'src/site/robots.txt'), 'utf8'), /Sitemap: https:\/\/visualcontrastsensitivity\.com\/sitemap\.xml/);
 });

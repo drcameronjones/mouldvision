@@ -2,9 +2,11 @@
 const fs = require('fs'); const path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..'), S = path.join(root, 'samples'), shots = path.join(root, 'docs/explainer-shots');
-const img = f => 'data:image/png;base64,' + fs.readFileSync(path.join(shots, f)).toString('base64');
+// v0.10.1: screenshots and cover art use the JPEG copies in explainer-shots/jpg when present (smaller PDF); patch illustrations stay PNG
+const img = f => { const j = path.join(shots, 'jpg', f.replace(/\.png$/, '.jpg'));
+  return fs.existsSync(j) ? 'data:image/jpeg;base64,' + fs.readFileSync(j).toString('base64') : 'data:image/png;base64,' + fs.readFileSync(path.join(shots, f)).toString('base64'); };
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/bhs-logo.png')).toString('base64');
-const pimg = f => 'data:image/png;base64,' + fs.readFileSync(path.join(shots, 'patches', f)).toString('base64');
+const pimg = f => { const g = path.join(shots, 'patches-jpg', f.replace(/\.png$/, '.jpg')); return fs.existsSync(g) ? 'data:image/jpeg;base64,' + fs.readFileSync(g).toString('base64') : 'data:image/png;base64,' + fs.readFileSync(path.join(shots, 'patches', f)).toString('base64'); };   // v0.10.1: JPEG copies of the illustration patches (smaller PDF; these are pictures, not test stimuli)
 const patchRow = (items) => `<div class="prow">${items.map(([f, top, bot]) => `<figure><img src="${pimg(f)}" alt=""><figcaption><b>${top}</b><span>${bot}</span></figcaption></figure>`).join('')}</div>`;
 const charts = JSON.parse(fs.readFileSync(path.join(shots, 'charts.json'), 'utf8'));
 const svgFix = s => s.replace(/var\(--line\)/g, '#d6dde3').replace(/var\(--muted\)/g, '#5b6b78').replace(/var\(--fg\)/g, '#13202b').replace(/var\(--bad\)/g, '#c43c2f').replace(/var\(--good\)/g, '#1f8a4c').replace(/var\(--warn\)/g, '#b8720a').replace(/var\(--surface\)/g, '#ffffff');
