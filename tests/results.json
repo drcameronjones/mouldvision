@@ -1,5 +1,5 @@
 {
-  "sourceHash": "4e2b2ba34fd0139c0cf6178830f8b43309bd127886d05ca248e4fe511d4a0f8c",
+  "sourceHash": "4411500f18409d7105fecc21b4d7ed3a2b992294caa4cf05899262f025d0a512",
   "sourceFiles": [
     "src/app.js",
     "src/index.html",
@@ -21,18 +21,20 @@
     "src/site/tokens.css",
     "src/site/guide.html",
     "src/site/guide.css",
+    "src/site/robots.txt",
+    "src/site/sitemap.xml",
     "src/mobile/vendor/VENDOR.md"
   ],
-  "gitCommit": "6484ab18d1278eff7a41ee225cfa7d4bbe38c4f2",
+  "gitCommit": "f2258c2991ce3b2958987ccefb04bd0f7bea43fc",
   "gitDirty": false,
   "sourceChangedDuringRun": false,
-  "suite": "phase0-T01-T28+phase1-M01-M15+guidance-G01-G07+site-W01-W07+design-D01-D06",
-  "version": "v0.10.0",
-  "runAt": "2026-11-19",
-  "runAtFull": "2026-11-19T13:08:21.465Z",
-  "node": "v22.23.5",
+  "suite": "phase0-T01-T28+phase1-M01-M15+guidance-G01-G07+site-W01-W08+design-D01-D06",
+  "version": "v0.10.1",
+  "runAt": "2026-12-27",
+  "runAtFull": "2026-12-27T13:16:19.816Z",
+  "node": "v22.24.0",
   "platform": "linux",
-  "passed": 69,
+  "passed": 70,
   "failed": 0,
   "statement": "Passing these tests establishes software behaviour only. It establishes nothing about measurement accuracy or clinical meaning.",
   "tests": [
@@ -177,6 +179,12 @@
     {
       "id": "W07",
       "name": "renamed to Visual Contrast Sensitivity: the old product name appears nowhere people can read it (pages, app, manifest, report wording)",
+      "ok": true,
+      "kind": "node"
+    },
+    {
+      "id": "W08",
+      "name": "sharing and search: every page has a canonical link and link-preview tags pointing at the share image; robots.txt and sitemap.xml list the public pages",
       "ok": true,
       "kind": "node"
     },
